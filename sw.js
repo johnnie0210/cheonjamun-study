@@ -5,6 +5,8 @@
  * => 엑셀을 고쳐 data.js 를 다시 올려도 설치된 앱이 자동으로 최신 내용을 받습니다.
  */
 const CACHE = 'cheonjamun-study-v9';
+// 같은 사이트(github.io)의 다른 앱 캐시는 지우지 않도록 이 앱 캐시만 골라 정리
+const CACHE_PREFIX = CACHE.replace(/\d+$/, '');
 const ASSETS = [
   './',
   './index.html',
@@ -28,7 +30,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
